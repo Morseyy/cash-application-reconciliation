@@ -1,0 +1,179 @@
+{
+  "matched": {
+    "validated_batch_cents": {
+      "P9/USD": 10000
+    },
+    "posted": [
+      [
+        1,
+        "INV-A",
+        3500
+      ],
+      [
+        2,
+        "INV-A",
+        6500
+      ]
+    ],
+    "duplicate": [],
+    "held": [],
+    "unapplied": [],
+    "invoice_open_cents": {
+      "P9/USD/INV-A": 0
+    },
+    "statement_cents": {
+      "P9/USD": 10000
+    },
+    "statement_minus_validated_cents": {
+      "P9/USD": 0
+    },
+    "batches_without_statement_total": [],
+    "bank_control": "MATCH",
+    "allocation_control": "CLEAR",
+    "ready_for_posting_review": true
+  },
+  "misapplied": {
+    "validated_batch_cents": {
+      "P9/USD": 10000
+    },
+    "posted": [
+      [
+        1,
+        "INV-A",
+        3500
+      ]
+    ],
+    "duplicate": [],
+    "held": [],
+    "unapplied": [
+      [
+        2,
+        "INV-B",
+        6500
+      ]
+    ],
+    "invoice_open_cents": {
+      "P9/USD/INV-A": 6500
+    },
+    "statement_cents": {
+      "P9/USD": 10000
+    },
+    "statement_minus_validated_cents": {
+      "P9/USD": 0
+    },
+    "batches_without_statement_total": [],
+    "bank_control": "MATCH",
+    "allocation_control": "HOLD",
+    "ready_for_posting_review": false
+  },
+  "missing": {
+    "validated_batch_cents": {
+      "P9/USD": 3500
+    },
+    "posted": [
+      [
+        1,
+        "INV-A",
+        3500
+      ]
+    ],
+    "duplicate": [],
+    "held": [],
+    "unapplied": [],
+    "invoice_open_cents": {
+      "P9/USD/INV-A": 6500
+    },
+    "statement_cents": {
+      "P9/USD": 10000
+    },
+    "statement_minus_validated_cents": {
+      "P9/USD": 6500
+    },
+    "batches_without_statement_total": [],
+    "bank_control": "MISMATCH",
+    "allocation_control": "CLEAR",
+    "ready_for_posting_review": false
+  },
+  "conflicting": {
+    "validated_batch_cents": {
+      "P9/USD": 3500
+    },
+    "posted": [
+      [
+        1,
+        "INV-A",
+        3500
+      ]
+    ],
+    "duplicate": [],
+    "held": [
+      [
+        2,
+        "conflicting_event"
+      ],
+      [
+        3,
+        "conflicting_event"
+      ]
+    ],
+    "unapplied": [],
+    "invoice_open_cents": {
+      "P9/USD/INV-A": 6500
+    },
+    "statement_cents": {
+      "P9/USD": 10000
+    },
+    "statement_minus_validated_cents": {
+      "P9/USD": 6500
+    },
+    "batches_without_statement_total": [],
+    "bank_control": "INDETERMINATE",
+    "allocation_control": "HOLD",
+    "ready_for_posting_review": false
+  },
+  "reversal_and_holds": {
+    "validated_batch_cents": {
+      "P9/USD": 9500
+    },
+    "posted": [
+      [
+        1,
+        "INV-A",
+        3500
+      ],
+      [
+        2,
+        "INV-A",
+        6500
+      ],
+      [
+        4,
+        "INV-A",
+        -500
+      ]
+    ],
+    "duplicate": [
+      3
+    ],
+    "held": [
+      [
+        5,
+        "invalid_fields"
+      ]
+    ],
+    "unapplied": [],
+    "invoice_open_cents": {
+      "P9/USD/INV-A": 500
+    },
+    "statement_cents": {
+      "P9/USD": 9500
+    },
+    "statement_minus_validated_cents": {
+      "P9/USD": 0
+    },
+    "batches_without_statement_total": [],
+    "bank_control": "INDETERMINATE",
+    "allocation_control": "HOLD",
+    "ready_for_posting_review": false
+  }
+}
