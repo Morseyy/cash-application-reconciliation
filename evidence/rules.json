@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "byteSha256": "1d415447ccaeeee6a0b65b8398aea126fce811a8cac70c048361180fa602bd0a",
+    "stateRoot": "sha256-127025499d21ac19d3d728d73e1ebf25b4d847a0e306048e7759cfd4ce9de230"
+  },
+  "rules": {
+    "statement-window": {
+      "object_id": "sha256-a590de5e5402bee813e1937c9f39b1e2845837501f572920ee9334b19c78de85"
+    },
+    "remittance-mapping": {
+      "object_id": "sha256-3ddcd7772988e92f402be8743fe56953e14599e67d8cdba4d3d22eaa2eade9a2"
+    }
+  }
+}

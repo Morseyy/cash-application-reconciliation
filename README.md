@@ -1,19 +1,36 @@
-# Cash Application Reconciliation
-Catch a misapplied payment even when bank totals balance. This all-synthetic demo is a private candidate for Lane 3 of [Knolo’s Open-Source Challenge](https://github.com/HiveForensics-AI/knolo-core/issues/294).
+# Cash Application Reconciliation · Lane 3
 
-The baseline applies $35 and $65 to the same $100 invoice. The counterexample changes only the second row’s invoice ID. The USD batch still totals $100, but the real invoice is $65 underpaid and the second payment is $65 unapplied. An additional case covers re-exports, invalid dates and a signed reversal. Code takes standardized synthetic rows, not raw bank data; output does not initiate posting or payments.
+**The bank ties at $100. The $65 still went to the wrong invoice.**
 
-## Reproduce the finance demo
-From this directory, run `python3 -B -m unittest -v` and `python3 -B demo.py`. Python 3.10+; standard library only. The validated batch total excludes held and duplicate rows and is grouped by account and currency; it is not a substitute for an independent bank statement total.
+Both invoices are real within this synthetic ledger. The bank statement says $100 arrived. The import applies $35 to INV-A and $65 to INV-B. A separately supplied remittance says the $65 belongs to INV-A. The demo flags the mismatch instead of suggesting a new posting or guessing from dollar amounts.
 
-## Verify the evidence offline
-With Node 20+ and the public `@knolo/cli@6.2.11` already installed, run:
+| Fixture | Raw import | Bank control | Allocation control | Why |
+| --- | ---: | --- | --- | --- |
+| Correct | $100 | Match | Clear | The independent instruction names the same invoice |
+| Valid but wrong invoice | $100 | Match | Hold | E2 names INV-A in the remittance; the import shows INV-B |
+| Missing or conflicting remittance | $100 | Match | Hold | The intended target cannot be confirmed |
+| Same dollars, wrong statement day | $100 | Indeterminate | Hold | E2 is at the exclusive endpoint of the batch window |
+
+In the misapplied case, INV-A remains **$65 open as imported**, and INV-B is a known invoice. This is not an unknown-invoice test.
+
+## One-command reviewer check
+
+Python 3.10+ and Node 20+ with the public Knolo CLI pinned at 6.2.11:
+
 ```sh
-knolo receipt verify evidence/demo.receipt.json --pack evidence/skills.v5
-knolo receipt cite evidence/demo.receipt.json --pack evidence/skills.v5
+npm install -g @knolo/cli@6.2.11
+python3 -B proof_demo.py
 ```
-The original read-only `knolo_search` for the phrase `"unapplied cash"` returned an exact hit in `skills/cash-application/SKILL.md`. The portable receipt binds that retrieval to the exported image. It does not verify any payment, invoice, or conclusion produced by the Python demo.
 
-The image was built with `@knolo/box@0.1.2` and served locally with `@knolo/mcp@0.2.4`. Source scope included only the original synthetic rule; no memory, transcripts, credentials or outside data. No export overrides were used. Caller data is redacted in the portable receipt. The published-pack note is in the separate private handoff file.
+The second command runs 10 finance tests, verifies and cites both saved Knolo receipts against the pinned image, and prints the accounting decisions and evidence together. It then substitutes a **valid receipt from the same image for the wrong rule**, and separately drops a required receipt. Both controls must withhold the evidence-backed review result. The unverified diagnostic calculation does not change. The check is offline after the CLI install; no model, account, or credentials are needed.
 
-The `review` function takes an independent signed statement total per account and currency for the same batch window. Three cases separate the controls: matched and misapplied imports both tie to the statement; a missing receipt creates a $65 mismatch; conflicting copies produce an indeterminate result, not a guessed missing amount. Held rows are excluded rather than double-counted. Readiness means the synthetic batch is ready for a separate posting review; it is not posting authorization. A negative invoice balance is a net credit, not validated refund authority.
+- [Worked trace](evidence/reviewer-trace.json) includes fixture and result fingerprints, rule object IDs, receipt IDs and outcomes.
+- [Statement rule](skills/statement-window/SKILL.md) · [verify](evidence/statement-window.verify.json) · [cite](evidence/statement-window.cite.json)
+- [Remittance rule](skills/remittance-mapping/SKILL.md) · [verify](evidence/remittance-mapping.verify.json) · [cite](evidence/remittance-mapping.cite.json)
+- [Image](evidence/skills.v5) · [Image pin and rule IDs](evidence/rules.json)
+
+The image was built with `@knolo/box@0.1.2`. Both receipts came from read-only `knolo_search` over local stdio with `@knolo/mcp@0.2.4`, then were exported with caller redaction. The two literal lookup phrases are in `proof_demo.py`.
+
+The receipt verifies retrieval of the expected rule. It does **not** verify that funds settled, that the inputs are authentic, or that posting is authorized. The deterministic Python checks compare supplied, fictional inputs; “clear” means ready for separate human review. All evidence is synthetic, no private data is included, and no posting or payment is possible.
+
+Apache-2.0. OpenAI's assistant built and tested this revision with independent AI review. Christian Morse (@Morseyy) authorized the public submission.

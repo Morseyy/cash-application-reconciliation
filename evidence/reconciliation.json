@@ -19,17 +19,51 @@
     "held": [],
     "unapplied": [],
     "invoice_open_cents": {
-      "P9/USD/INV-A": 0
+      "P9/USD/INV-A": 0,
+      "P9/USD/INV-B": 10000
     },
+    "accepted_rows": [
+      1,
+      2
+    ],
     "statement_cents": {
       "P9/USD": 10000
     },
+    "window": [
+      "2026-12-23",
+      "2026-12-24"
+    ],
     "statement_minus_validated_cents": {
       "P9/USD": 0
     },
     "batches_without_statement_total": [],
     "bank_control": "MATCH",
     "allocation_control": "CLEAR",
+    "remittance_controls": [
+      {
+        "row": 1,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E1",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MATCH"
+      },
+      {
+        "row": 2,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E2",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MATCH"
+      }
+    ],
+    "remittance_exceptions": [],
     "ready_for_posting_review": true
   },
   "misapplied": {
@@ -41,29 +75,75 @@
         1,
         "INV-A",
         3500
-      ]
-    ],
-    "duplicate": [],
-    "held": [],
-    "unapplied": [
+      ],
       [
         2,
         "INV-B",
         6500
       ]
     ],
+    "duplicate": [],
+    "held": [],
+    "unapplied": [],
     "invoice_open_cents": {
-      "P9/USD/INV-A": 6500
+      "P9/USD/INV-A": 6500,
+      "P9/USD/INV-B": 3500
     },
+    "accepted_rows": [
+      1,
+      2
+    ],
     "statement_cents": {
       "P9/USD": 10000
     },
+    "window": [
+      "2026-12-23",
+      "2026-12-24"
+    ],
     "statement_minus_validated_cents": {
       "P9/USD": 0
     },
     "batches_without_statement_total": [],
     "bank_control": "MATCH",
     "allocation_control": "HOLD",
+    "remittance_controls": [
+      {
+        "row": 1,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E1",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MATCH"
+      },
+      {
+        "row": 2,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E2",
+        "actual_invoice": "INV-B",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MISAPPLIED"
+      }
+    ],
+    "remittance_exceptions": [
+      {
+        "row": 2,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E2",
+        "actual_invoice": "INV-B",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MISAPPLIED",
+        "reason": "misapplied"
+      }
+    ],
     "ready_for_posting_review": false
   },
   "missing": {
@@ -81,17 +161,39 @@
     "held": [],
     "unapplied": [],
     "invoice_open_cents": {
-      "P9/USD/INV-A": 6500
+      "P9/USD/INV-A": 6500,
+      "P9/USD/INV-B": 10000
     },
+    "accepted_rows": [
+      1
+    ],
     "statement_cents": {
       "P9/USD": 10000
     },
+    "window": [
+      "2026-12-23",
+      "2026-12-24"
+    ],
     "statement_minus_validated_cents": {
       "P9/USD": 6500
     },
     "batches_without_statement_total": [],
     "bank_control": "MISMATCH",
     "allocation_control": "CLEAR",
+    "remittance_controls": [
+      {
+        "row": 1,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E1",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MATCH"
+      }
+    ],
+    "remittance_exceptions": [],
     "ready_for_posting_review": false
   },
   "conflicting": {
@@ -118,17 +220,252 @@
     ],
     "unapplied": [],
     "invoice_open_cents": {
-      "P9/USD/INV-A": 6500
+      "P9/USD/INV-A": 6500,
+      "P9/USD/INV-B": 10000
     },
+    "accepted_rows": [
+      1
+    ],
     "statement_cents": {
       "P9/USD": 10000
     },
+    "window": [
+      "2026-12-23",
+      "2026-12-24"
+    ],
     "statement_minus_validated_cents": {
       "P9/USD": 6500
     },
     "batches_without_statement_total": [],
     "bank_control": "INDETERMINATE",
     "allocation_control": "HOLD",
+    "remittance_controls": [
+      {
+        "row": 1,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E1",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MATCH"
+      }
+    ],
+    "remittance_exceptions": [],
+    "ready_for_posting_review": false
+  },
+  "remittance_missing": {
+    "validated_batch_cents": {
+      "P9/USD": 10000
+    },
+    "posted": [
+      [
+        1,
+        "INV-A",
+        3500
+      ],
+      [
+        2,
+        "INV-A",
+        6500
+      ]
+    ],
+    "duplicate": [],
+    "held": [],
+    "unapplied": [],
+    "invoice_open_cents": {
+      "P9/USD/INV-A": 0,
+      "P9/USD/INV-B": 10000
+    },
+    "accepted_rows": [
+      1,
+      2
+    ],
+    "statement_cents": {
+      "P9/USD": 10000
+    },
+    "window": [
+      "2026-12-23",
+      "2026-12-24"
+    ],
+    "statement_minus_validated_cents": {
+      "P9/USD": 0
+    },
+    "batches_without_statement_total": [],
+    "bank_control": "MATCH",
+    "allocation_control": "HOLD",
+    "remittance_controls": [
+      {
+        "row": 1,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E1",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MATCH"
+      },
+      {
+        "row": 2,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E2",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [],
+        "status": "MISSING"
+      }
+    ],
+    "remittance_exceptions": [
+      {
+        "row": 2,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E2",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [],
+        "status": "MISSING",
+        "reason": "missing"
+      }
+    ],
+    "ready_for_posting_review": false
+  },
+  "remittance_conflict": {
+    "validated_batch_cents": {
+      "P9/USD": 10000
+    },
+    "posted": [
+      [
+        1,
+        "INV-A",
+        3500
+      ],
+      [
+        2,
+        "INV-A",
+        6500
+      ]
+    ],
+    "duplicate": [],
+    "held": [],
+    "unapplied": [],
+    "invoice_open_cents": {
+      "P9/USD/INV-A": 0,
+      "P9/USD/INV-B": 10000
+    },
+    "accepted_rows": [
+      1,
+      2
+    ],
+    "statement_cents": {
+      "P9/USD": 10000
+    },
+    "window": [
+      "2026-12-23",
+      "2026-12-24"
+    ],
+    "statement_minus_validated_cents": {
+      "P9/USD": 0
+    },
+    "batches_without_statement_total": [],
+    "bank_control": "MATCH",
+    "allocation_control": "HOLD",
+    "remittance_controls": [
+      {
+        "row": 1,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E1",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MATCH"
+      },
+      {
+        "row": 2,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E2",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A",
+          "INV-B"
+        ],
+        "status": "CONFLICT"
+      }
+    ],
+    "remittance_exceptions": [
+      {
+        "row": 2,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E2",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A",
+          "INV-B"
+        ],
+        "status": "CONFLICT",
+        "reason": "conflict"
+      }
+    ],
+    "ready_for_posting_review": false
+  },
+  "outside_statement_window": {
+    "validated_batch_cents": {
+      "P9/USD": 3500
+    },
+    "posted": [
+      [
+        1,
+        "INV-A",
+        3500
+      ]
+    ],
+    "duplicate": [],
+    "held": [
+      [
+        2,
+        "outside_window"
+      ]
+    ],
+    "unapplied": [],
+    "invoice_open_cents": {
+      "P9/USD/INV-A": 6500,
+      "P9/USD/INV-B": 10000
+    },
+    "accepted_rows": [
+      1
+    ],
+    "statement_cents": {
+      "P9/USD": 10000
+    },
+    "window": [
+      "2026-12-23",
+      "2026-12-24"
+    ],
+    "statement_minus_validated_cents": {
+      "P9/USD": 6500
+    },
+    "batches_without_statement_total": [],
+    "bank_control": "INDETERMINATE",
+    "allocation_control": "HOLD",
+    "remittance_controls": [
+      {
+        "row": 1,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E1",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MATCH"
+      }
+    ],
+    "remittance_exceptions": [],
     "ready_for_posting_review": false
   },
   "reversal_and_holds": {
@@ -163,17 +500,63 @@
     ],
     "unapplied": [],
     "invoice_open_cents": {
-      "P9/USD/INV-A": 500
+      "P9/USD/INV-A": 500,
+      "P9/USD/INV-B": 10000
     },
+    "accepted_rows": [
+      1,
+      2,
+      4
+    ],
     "statement_cents": {
       "P9/USD": 9500
     },
+    "window": [
+      "2026-12-23",
+      "2026-12-24"
+    ],
     "statement_minus_validated_cents": {
       "P9/USD": 0
     },
     "batches_without_statement_total": [],
     "bank_control": "INDETERMINATE",
     "allocation_control": "HOLD",
+    "remittance_controls": [
+      {
+        "row": 1,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E1",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MATCH"
+      },
+      {
+        "row": 2,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E2",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MATCH"
+      },
+      {
+        "row": 4,
+        "account": "P9",
+        "currency": "USD",
+        "event": "E3",
+        "actual_invoice": "INV-A",
+        "expected_invoices": [
+          "INV-A"
+        ],
+        "status": "MATCH"
+      }
+    ],
+    "remittance_exceptions": [],
     "ready_for_posting_review": false
   }
 }

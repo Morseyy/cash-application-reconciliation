@@ -1,0 +1,658 @@
+{
+  "scope": "Synthetic only; receipt proves retrieval, not accounting or posting authority.",
+  "pack": {
+    "byteSha256": "1d415447ccaeeee6a0b65b8398aea126fce811a8cac70c048361180fa602bd0a",
+    "stateRoot": "sha256-127025499d21ac19d3d728d73e1ebf25b4d847a0e306048e7759cfd4ce9de230"
+  },
+  "retrieval": {
+    "status": "VERIFIED_RETRIEVAL",
+    "rules": [
+      {
+        "rule": "statement-window",
+        "receipt_id": "qr_0d642ecedc494576a2178f36",
+        "object_id": "sha256-a590de5e5402bee813e1937c9f39b1e2845837501f572920ee9334b19c78de85",
+        "cite": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-b28ccaef8de688571e179db556e0c24da6c1346386ea81cdf53f92e8c34da8fe",
+          "pack": {
+            "byteSha256": "1d415447ccaeeee6a0b65b8398aea126fce811a8cac70c048361180fa602bd0a",
+            "stateRoot": "sha256-127025499d21ac19d3d728d73e1ebf25b4d847a0e306048e7759cfd4ce9de230"
+          }
+        }
+      },
+      {
+        "rule": "remittance-mapping",
+        "receipt_id": "qr_cb219920493c405f86603d99",
+        "object_id": "sha256-3ddcd7772988e92f402be8743fe56953e14599e67d8cdba4d3d22eaa2eade9a2",
+        "cite": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-998434f51a068cd3c229ec0844cf605087e61eeaceaed1b90107c54139f0e7ad",
+          "pack": {
+            "byteSha256": "1d415447ccaeeee6a0b65b8398aea126fce811a8cac70c048361180fa602bd0a",
+            "stateRoot": "sha256-127025499d21ac19d3d728d73e1ebf25b4d847a0e306048e7759cfd4ce9de230"
+          }
+        }
+      }
+    ]
+  },
+  "cases": {
+    "matched": {
+      "fixture_hash": "sha256:2b768dc9a1c32d8ca922e3883ff5c60ed2c63723a4ec8806e200559f528a2970",
+      "accounting_hash": "sha256:05830c24379c1a46657c9d5b42abf33fb50bec6cdb4136d13b9ddcd1e296ab06",
+      "rule_status": "VERIFIED_RETRIEVAL",
+      "diagnostic_accounting": {
+        "validated_batch_cents": {
+          "P9/USD": 10000
+        },
+        "posted": [
+          [
+            1,
+            "INV-A",
+            3500
+          ],
+          [
+            2,
+            "INV-A",
+            6500
+          ]
+        ],
+        "duplicate": [],
+        "held": [],
+        "unapplied": [],
+        "invoice_open_cents": {
+          "P9/USD/INV-A": 0,
+          "P9/USD/INV-B": 10000
+        },
+        "accepted_rows": [
+          1,
+          2
+        ],
+        "statement_cents": {
+          "P9/USD": 10000
+        },
+        "window": [
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "statement_minus_validated_cents": {
+          "P9/USD": 0
+        },
+        "batches_without_statement_total": [],
+        "bank_control": "MATCH",
+        "allocation_control": "CLEAR",
+        "remittance_controls": [
+          {
+            "row": 1,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E1",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MATCH"
+          },
+          {
+            "row": 2,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E2",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MATCH"
+          }
+        ],
+        "remittance_exceptions": [],
+        "ready_for_posting_review": true
+      },
+      "supported_review": true
+    },
+    "misapplied": {
+      "fixture_hash": "sha256:3a5ddb50fc1600a53ca8ab173e88a3af6d5ca7a83de251e98c45c60d1b41a10e",
+      "accounting_hash": "sha256:c8da312a34a2d3c13260f1b8623bbf69d95e9ac904836db9b3aec90745846cca",
+      "rule_status": "VERIFIED_RETRIEVAL",
+      "diagnostic_accounting": {
+        "validated_batch_cents": {
+          "P9/USD": 10000
+        },
+        "posted": [
+          [
+            1,
+            "INV-A",
+            3500
+          ],
+          [
+            2,
+            "INV-B",
+            6500
+          ]
+        ],
+        "duplicate": [],
+        "held": [],
+        "unapplied": [],
+        "invoice_open_cents": {
+          "P9/USD/INV-A": 6500,
+          "P9/USD/INV-B": 3500
+        },
+        "accepted_rows": [
+          1,
+          2
+        ],
+        "statement_cents": {
+          "P9/USD": 10000
+        },
+        "window": [
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "statement_minus_validated_cents": {
+          "P9/USD": 0
+        },
+        "batches_without_statement_total": [],
+        "bank_control": "MATCH",
+        "allocation_control": "HOLD",
+        "remittance_controls": [
+          {
+            "row": 1,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E1",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MATCH"
+          },
+          {
+            "row": 2,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E2",
+            "actual_invoice": "INV-B",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MISAPPLIED"
+          }
+        ],
+        "remittance_exceptions": [
+          {
+            "row": 2,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E2",
+            "actual_invoice": "INV-B",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MISAPPLIED",
+            "reason": "misapplied"
+          }
+        ],
+        "ready_for_posting_review": false
+      },
+      "supported_review": false
+    },
+    "missing": {
+      "fixture_hash": "sha256:82856c5a62406db08bc388e816ebf5ee14dab100db7183442ebe7d5ccb6c3061",
+      "accounting_hash": "sha256:42a5103d3227cfe02e418d695a477800dd567bdda03f349d4d77f0b447b8489b",
+      "rule_status": "VERIFIED_RETRIEVAL",
+      "diagnostic_accounting": {
+        "validated_batch_cents": {
+          "P9/USD": 3500
+        },
+        "posted": [
+          [
+            1,
+            "INV-A",
+            3500
+          ]
+        ],
+        "duplicate": [],
+        "held": [],
+        "unapplied": [],
+        "invoice_open_cents": {
+          "P9/USD/INV-A": 6500,
+          "P9/USD/INV-B": 10000
+        },
+        "accepted_rows": [
+          1
+        ],
+        "statement_cents": {
+          "P9/USD": 10000
+        },
+        "window": [
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "statement_minus_validated_cents": {
+          "P9/USD": 6500
+        },
+        "batches_without_statement_total": [],
+        "bank_control": "MISMATCH",
+        "allocation_control": "CLEAR",
+        "remittance_controls": [
+          {
+            "row": 1,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E1",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MATCH"
+          }
+        ],
+        "remittance_exceptions": [],
+        "ready_for_posting_review": false
+      },
+      "supported_review": false
+    },
+    "conflicting": {
+      "fixture_hash": "sha256:b746b030c085e2dc8cbd66f2d6875dc373428c1a495b361de6da33ec8f26efb1",
+      "accounting_hash": "sha256:adaa6cf3c0b91bbcfe716a5412d799da61cf1eb0a80d284efffeb189bf6e2852",
+      "rule_status": "VERIFIED_RETRIEVAL",
+      "diagnostic_accounting": {
+        "validated_batch_cents": {
+          "P9/USD": 3500
+        },
+        "posted": [
+          [
+            1,
+            "INV-A",
+            3500
+          ]
+        ],
+        "duplicate": [],
+        "held": [
+          [
+            2,
+            "conflicting_event"
+          ],
+          [
+            3,
+            "conflicting_event"
+          ]
+        ],
+        "unapplied": [],
+        "invoice_open_cents": {
+          "P9/USD/INV-A": 6500,
+          "P9/USD/INV-B": 10000
+        },
+        "accepted_rows": [
+          1
+        ],
+        "statement_cents": {
+          "P9/USD": 10000
+        },
+        "window": [
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "statement_minus_validated_cents": {
+          "P9/USD": 6500
+        },
+        "batches_without_statement_total": [],
+        "bank_control": "INDETERMINATE",
+        "allocation_control": "HOLD",
+        "remittance_controls": [
+          {
+            "row": 1,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E1",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MATCH"
+          }
+        ],
+        "remittance_exceptions": [],
+        "ready_for_posting_review": false
+      },
+      "supported_review": false
+    },
+    "remittance_missing": {
+      "fixture_hash": "sha256:1475c516bd30aaff4a3220d52bc569ef18c8c2df2e919f6d7d231e70d2dcebd7",
+      "accounting_hash": "sha256:26dc279d8f62d48fff4c6ef8eb29fd60d098cb9c07ed8ae01209b616a68d124c",
+      "rule_status": "VERIFIED_RETRIEVAL",
+      "diagnostic_accounting": {
+        "validated_batch_cents": {
+          "P9/USD": 10000
+        },
+        "posted": [
+          [
+            1,
+            "INV-A",
+            3500
+          ],
+          [
+            2,
+            "INV-A",
+            6500
+          ]
+        ],
+        "duplicate": [],
+        "held": [],
+        "unapplied": [],
+        "invoice_open_cents": {
+          "P9/USD/INV-A": 0,
+          "P9/USD/INV-B": 10000
+        },
+        "accepted_rows": [
+          1,
+          2
+        ],
+        "statement_cents": {
+          "P9/USD": 10000
+        },
+        "window": [
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "statement_minus_validated_cents": {
+          "P9/USD": 0
+        },
+        "batches_without_statement_total": [],
+        "bank_control": "MATCH",
+        "allocation_control": "HOLD",
+        "remittance_controls": [
+          {
+            "row": 1,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E1",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MATCH"
+          },
+          {
+            "row": 2,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E2",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [],
+            "status": "MISSING"
+          }
+        ],
+        "remittance_exceptions": [
+          {
+            "row": 2,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E2",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [],
+            "status": "MISSING",
+            "reason": "missing"
+          }
+        ],
+        "ready_for_posting_review": false
+      },
+      "supported_review": false
+    },
+    "remittance_conflict": {
+      "fixture_hash": "sha256:6fd778af28172cd60a745ab79217f18ca10c593b7fd882ca0d0ec2fb32aee768",
+      "accounting_hash": "sha256:91ba78d3c7aaaab81d516f6f93c61eadaaf21ddc81bccbc656fa521e8ad2267e",
+      "rule_status": "VERIFIED_RETRIEVAL",
+      "diagnostic_accounting": {
+        "validated_batch_cents": {
+          "P9/USD": 10000
+        },
+        "posted": [
+          [
+            1,
+            "INV-A",
+            3500
+          ],
+          [
+            2,
+            "INV-A",
+            6500
+          ]
+        ],
+        "duplicate": [],
+        "held": [],
+        "unapplied": [],
+        "invoice_open_cents": {
+          "P9/USD/INV-A": 0,
+          "P9/USD/INV-B": 10000
+        },
+        "accepted_rows": [
+          1,
+          2
+        ],
+        "statement_cents": {
+          "P9/USD": 10000
+        },
+        "window": [
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "statement_minus_validated_cents": {
+          "P9/USD": 0
+        },
+        "batches_without_statement_total": [],
+        "bank_control": "MATCH",
+        "allocation_control": "HOLD",
+        "remittance_controls": [
+          {
+            "row": 1,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E1",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MATCH"
+          },
+          {
+            "row": 2,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E2",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A",
+              "INV-B"
+            ],
+            "status": "CONFLICT"
+          }
+        ],
+        "remittance_exceptions": [
+          {
+            "row": 2,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E2",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A",
+              "INV-B"
+            ],
+            "status": "CONFLICT",
+            "reason": "conflict"
+          }
+        ],
+        "ready_for_posting_review": false
+      },
+      "supported_review": false
+    },
+    "outside_statement_window": {
+      "fixture_hash": "sha256:18c889e73f58cf608e3bd0d72fb6ad9d92e1e697d48d7ef633d75ca8784c7975",
+      "accounting_hash": "sha256:a5e25e453bbb23c7d94bb0fc758c8937e3d2471c3965366089e3573b52c0e600",
+      "rule_status": "VERIFIED_RETRIEVAL",
+      "diagnostic_accounting": {
+        "validated_batch_cents": {
+          "P9/USD": 3500
+        },
+        "posted": [
+          [
+            1,
+            "INV-A",
+            3500
+          ]
+        ],
+        "duplicate": [],
+        "held": [
+          [
+            2,
+            "outside_window"
+          ]
+        ],
+        "unapplied": [],
+        "invoice_open_cents": {
+          "P9/USD/INV-A": 6500,
+          "P9/USD/INV-B": 10000
+        },
+        "accepted_rows": [
+          1
+        ],
+        "statement_cents": {
+          "P9/USD": 10000
+        },
+        "window": [
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "statement_minus_validated_cents": {
+          "P9/USD": 6500
+        },
+        "batches_without_statement_total": [],
+        "bank_control": "INDETERMINATE",
+        "allocation_control": "HOLD",
+        "remittance_controls": [
+          {
+            "row": 1,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E1",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MATCH"
+          }
+        ],
+        "remittance_exceptions": [],
+        "ready_for_posting_review": false
+      },
+      "supported_review": false
+    },
+    "reversal_and_holds": {
+      "fixture_hash": "sha256:b214175516a400fc3f9b2687af500fe397087d071ea6878f17501cc3e562fcac",
+      "accounting_hash": "sha256:b94be4db28129196b41b0c7a65c49651410e730e7ef854d061ade20eb223a068",
+      "rule_status": "VERIFIED_RETRIEVAL",
+      "diagnostic_accounting": {
+        "validated_batch_cents": {
+          "P9/USD": 9500
+        },
+        "posted": [
+          [
+            1,
+            "INV-A",
+            3500
+          ],
+          [
+            2,
+            "INV-A",
+            6500
+          ],
+          [
+            4,
+            "INV-A",
+            -500
+          ]
+        ],
+        "duplicate": [
+          3
+        ],
+        "held": [
+          [
+            5,
+            "invalid_fields"
+          ]
+        ],
+        "unapplied": [],
+        "invoice_open_cents": {
+          "P9/USD/INV-A": 500,
+          "P9/USD/INV-B": 10000
+        },
+        "accepted_rows": [
+          1,
+          2,
+          4
+        ],
+        "statement_cents": {
+          "P9/USD": 9500
+        },
+        "window": [
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "statement_minus_validated_cents": {
+          "P9/USD": 0
+        },
+        "batches_without_statement_total": [],
+        "bank_control": "INDETERMINATE",
+        "allocation_control": "HOLD",
+        "remittance_controls": [
+          {
+            "row": 1,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E1",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MATCH"
+          },
+          {
+            "row": 2,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E2",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MATCH"
+          },
+          {
+            "row": 4,
+            "account": "P9",
+            "currency": "USD",
+            "event": "E3",
+            "actual_invoice": "INV-A",
+            "expected_invoices": [
+              "INV-A"
+            ],
+            "status": "MATCH"
+          }
+        ],
+        "remittance_exceptions": [],
+        "ready_for_posting_review": false
+      },
+      "supported_review": false
+    }
+  },
+  "negative_controls": {
+    "missing_rule": {
+      "status": "ABSTAIN",
+      "reason": "remittance-mapping: missing receipt"
+    },
+    "valid_wrong_rule": {
+      "status": "ABSTAIN",
+      "reason": "remittance-mapping: wrong query"
+    }
+  }
+}

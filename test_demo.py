@@ -1,5 +1,5 @@
 import unittest
-from demo import BASE, compare, reconcile, review
+from demo import BASE, WINDOW, cases, compare, reconcile, review
 
 
 class ReconciliationTests(unittest.TestCase):
@@ -10,7 +10,9 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(alt["validated_batch_cents"]["P9/USD"], 10000)
         self.assertEqual(base["invoice_open_cents"]["P9/USD/INV-A"], 0)
         self.assertEqual(alt["invoice_open_cents"]["P9/USD/INV-A"], 6500)
-        self.assertEqual(alt["unapplied"], [(2, "INV-B", 6500)])
+        self.assertEqual(alt["unapplied"], [])
+        self.assertEqual(alt["invoice_open_cents"]["P9/USD/INV-B"], 3500)
+        self.assertEqual(alt["remittance_exceptions"][0]["status"], "MISAPPLIED")
 
     def test_independent_bank_control_and_readiness(self):
         cases = compare()
@@ -28,7 +30,7 @@ class ReconciliationTests(unittest.TestCase):
     def test_invalid_numeric_duplicate_holds_in_both_orders(self):
         bad = dict(BASE[1], cents=6500.0)
         for rows in ([BASE[0], BASE[1], bad], [BASE[0], bad, BASE[1]]):
-            r = review(rows, {"P9/USD": 10000})
+            r = review(rows, {"P9/USD": 10000}, window=WINDOW)
             self.assertEqual(r["held"], [(2, "invalid_fields"), (3, "invalid_fields")])
             self.assertEqual(r["validated_batch_cents"]["P9/USD"], 3500)
             self.assertEqual(r["bank_control"], "INDETERMINATE")
@@ -54,6 +56,36 @@ class ReconciliationTests(unittest.TestCase):
         r = reconcile([dict(BASE[0], currency="CAD")])
         self.assertEqual(r["posted"], [])
         self.assertEqual(r["unapplied"], [(1, "INV-A", 3500)])
+
+    def test_remittance_absence_and_conflict_fail_closed(self):
+        for name, expected in (("remittance_missing", "MISSING"), ("remittance_conflict", "CONFLICT")):
+            with self.subTest(case=name):
+                row = compare()[name]
+                self.assertEqual((row["bank_control"], row["allocation_control"]), ("MATCH", "HOLD"))
+                self.assertEqual(row["remittance_exceptions"][0]["status"], expected)
+                self.assertFalse(row["ready_for_posting_review"])
+
+    def test_balanced_dollars_do_not_override_exclusive_window(self):
+        case = cases()["outside_statement_window"]
+        self.assertEqual(sum(r["cents"] for r in case["rows"]), case["statement"]["P9/USD"])
+        outcome = review(**case)
+        self.assertEqual(outcome["held"], [(2, "outside_window")])
+        self.assertEqual(outcome["bank_control"], "INDETERMINATE")
+        case["window"] = None
+        self.assertFalse(review(**case)["ready_for_posting_review"])
+
+    def test_malformed_identity_holds_before_grouping(self):
+        for key in ("account", "event"):
+            for value in (None, []):
+                with self.subTest(key=key, value=value):
+                    case = cases()["matched"]
+                    if value is None:
+                        del case["rows"][1][key]
+                    else:
+                        case["rows"][1][key] = value
+                    outcome = review(**case)
+                    self.assertEqual(outcome["held"], [(2, "invalid_fields")])
+                    self.assertEqual(outcome["bank_control"], "INDETERMINATE")
 
 
 if __name__ == "__main__":
